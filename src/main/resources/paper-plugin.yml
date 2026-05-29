@@ -1,0 +1,25 @@
+name: FlagFarer
+version: '1.0.0'
+main: de.dertoaster.flagfarer.FlagFarer
+loader: de.dertoaster.flagfarer.FlagFarerClassLoader
+api-version: '1.21'
+dependencies:
+  #bootstrap:
+  # Let's say that RegistryPlugin registers some data that your plugin needs to use
+  # We don't need this during runtime, so it's not required in the server section.
+  # However, can be added to both if needed
+  #RegistryPlugin:
+  #load: BEFORE
+  #required: true
+  #join-classpath: true # Defaults to true
+  server:
+    # Add a required "RequiredPlugin" dependency, which will load BEFORE your plugin.
+    Windfarer:
+      load: BEFORE
+      required: true
+      # False means that your plugin will not have access to their classpath
+      join-classpath: true
+    LuckPerms:
+      load: BEFORE
+      required: true
+      join-classpath: true
